@@ -1,0 +1,23 @@
+[project]
+name = "ticket-miner"
+version = "1.0.0"
+description = "Minería de tickets de supermercado (.txt) a INSERT de MySQL"
+requires-python = ">=3.10"
+readme = "README.md"
+
+[project.scripts]
+ticket-miner = "ticket_miner.cli:main"
+
+# Calidad de código (opcional): pip install ruff  ->  ruff check .
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# E/F: errores y pyflakes · N: nombres PEP 8 · B: bugs probables · SIM: simplificar
+# UP: sintaxis moderna · C90: complejidad ciclomática
+select = ["E", "F", "W", "N", "B", "SIM", "UP", "C90", "I"]
+ignore = ["UP035"]  # typing.Iterable se mantiene por compatibilidad
+
+[tool.ruff.lint.mccabe]
+max-complexity = 8
